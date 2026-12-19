@@ -1,4 +1,4 @@
-const prefix='receipt-scanner-shell-', version=prefix+'1'
+const prefix='receipt-scanner-shell-', version=prefix+'2'
 const assets=['./','./index.html','./app.js','./style.css','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png']
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(assets))))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
@@ -10,3 +10,4 @@ self.addEventListener('fetch',e=>{
     e.respondWith(caches.open(version).then(async c=>await c.match(e.request,{ignoreSearch:true})||fetch(e.request)))
   }
 })
+
