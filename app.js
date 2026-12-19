@@ -10,7 +10,10 @@ function display(){
   $('#guides').hidden=has&&!live
   $('#stop').hidden=!live
   $('#review').hidden=!has
-  $('#save').hidden=live
+  $('#order').hidden=live
+  $('#earlier').disabled=selected<=0
+  $('#later').disabled=selected===photos.length-1
+  $('#build').textContent=live?'Finish and read receipt':'Read receipt'
   $('#remove').hidden=live
   $('#camera span').textContent=live?'Capture':'Open camera'
   $('#title').textContent=live?'Frame the receipt':has?'Review section '+(selected+1):'Start at the top'
@@ -18,9 +21,9 @@ function display(){
   $('#count').textContent=photos.length+' section'+(photos.length===1?'':'s')
   if(has) preview.src=photos[selected].url
   else preview.removeAttribute('src')
-  $('#strip').replaceChildren(...photos.map(({url},i)=>{
+  $('#strip').replaceChildren(...photos.map(({thumb},i)=>{
     const b=document.createElement('button'), img=new Image()
-    img.src=url
+    img.src=thumb
     img.alt='Review section '+(i+1)
     b.append(img)
     b.setAttribute('aria-pressed',String(i===selected))
@@ -43,7 +46,10 @@ async function add(blob){
   const img=new Image()
   img.src=url
   try{await img.decode()}catch(err){URL.revokeObjectURL(url);throw err}
-  selected=photos.push({url,blob})-1
+  const small=document.createElement('canvas')
+  small.width=110;small.height=136
+  small.getContext('2d').drawImage(img,0,0,110,136)
+  selected=photos.push({url,blob,thumb:small.toDataURL('image/jpeg',.8)})-1
   display()
 }
 camera.onclick=async()=>{
@@ -76,10 +82,12 @@ $('#stop').onclick=stop
 $('#import').onclick=()=>{stop();input.click()}
 input.onchange=async()=>{
   notify('')
+  $('#build').disabled=camera.disabled=$('#import').disabled=true
   for(const f of Array.from(input.files)){
     try{await add(f)}catch{notify('One photo could not be opened. Try a JPEG.')}
   }
   input.value=''
+  $('#build').disabled=camera.disabled=$('#import').disabled=false
 }
 $('#remove').onclick=()=>{
   URL.revokeObjectURL(photos.splice(selected,1)[0].url)
@@ -97,7 +105,7 @@ $('#save').onclick=async()=>{
     }
   }catch(e){if(e.name!=='AbortError')notify('Could not save this photo.')}
 }
-$('#help').onclick=()=>{stop();$('dialog').showModal()}
+$('#help').onclick=()=>{stop();$('#instructions').showModal()}
 window.addEventListener('pagehide',stop)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
 async function offline(){
@@ -108,3 +116,5 @@ async function offline(){
   }catch{$('#status').textContent='Online only'}
 }
 offline()
+
+

@@ -3,13 +3,13 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f7f1">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
 <title>Receipt Scanner</title>
-<link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css"><script defer src="merge.js"></script><script defer src="app.js"></script><script defer src="review.js"></script>
 </head><body>
 <main>
 <header><img src="icon-180.png" width="36" height="36" alt=""><strong>Receipt Scanner</strong><button id="help" aria-label="Help and installation">?</button></header>
-<div class="top"><span class="tag">CAPTURE TEST · 0.1</span><small id="status" role="status">Checking offline access</small></div>
+<div class="top"><span class="tag">OFFLINE OCR · 0.2</span><small id="status" role="status">Preparing OCR…</small></div>
 <h1 id="title">Start at the top</h1>
 <p id="hint">Keep both edges in view. Overlap each photo by a few lines as you move down.</p>
 <section id="stage">
@@ -35,8 +35,25 @@
 <section id="review" hidden>
 <div class="top"><strong id="count"></strong><button id="remove">Remove selected</button></div>
 <div id="strip"></div>
-<button id="save">Save selected photo</button>
+<div id="order"><button id="earlier">← Earlier</button><button id="later">Later →</button><button id="save">Save photo</button></div>
+<button id="build">Read receipt</button>
+<p class="fine">Arrange photos from top to bottom. Overlap by at least five lines and include the printed total.</p>
 </section>
+<section id="results" hidden>
+<div class="top"><span class="tag">RECEIPT REVIEW</span><button id="back">Photos</button></div>
+<h1 id="sum"></h1><p id="stats"></p>
+<label>Printed total (£) <input id="printed" inputmode="decimal" placeholder="Enter total"></label>
+<p id="balance" role="status"></p><div id="warnings"></div>
+<div class="top"><button id="filter">Check flagged</button><button id="export">Export CSV</button></div>
+<button id="share" hidden>Share CSV</button><div id="lines"></div><button id="append">+ Add line</button><button id="clear">Start new receipt</button>
+</section>
+<dialog id="busy"><span class="tag">ON THIS DEVICE</span><h2 id="progress" role="status"></h2><progress></progress><p>Keep the app open. The first scan can take a few minutes.</p><button id="cancel">Cancel</button></dialog>
+<dialog id="edit"><form id="fields"><h2 id="lineTitle">Edit line</h2><img id="source" alt="Source section" hidden>
+<label>Product number<input id="code" inputmode="numeric"></label>
+<label>Description<input id="description"></label>
+<label>Line price (£) · use minus for voids<input id="price" required pattern="-?[0-9]+([.,][0-9]{1,2})?"></label>
+<button id="confirm">Confirm line</button></form><div class="top"><button id="deleteLine">Delete</button><button id="insert">Insert below</button><button id="dismiss">Cancel</button></div></dialog>
 <footer>Photos stay on this device until you close or reload the app. Save any you want to keep.</footer>
-<dialog><h2>Test on iPhone</h2><p>Open this page in Safari. Tap Share, then Add to Home Screen. Open the app from its icon while online and wait for “Offline ready”.</p><p>Allow camera access, then capture sections from top to bottom. Include several of the same lines in each new frame. Tap a thumbnail to inspect or save it.</p><p>This version tests capture only. It does not read text, stitch sections or upload photos.</p><form method="dialog"><button>Got it</button></form></dialog>
+<dialog id="instructions"><h2>Test on iPhone</h2><p>Open this page in Safari. Tap Share, then Add to Home Screen. Open the app from its icon while online and wait for “Offline ready”.</p><p>Allow camera access, then capture sections from top to bottom. Include several of the same lines in each new frame. Tap a thumbnail to inspect or save it.</p><p>Tap Read receipt. Compare the total and review flagged lines. Tap any line to correct it. Export your CSV before closing. Photos and results stay local. This test supports upright Aldi receipts in GBP.</p><form method="dialog"><button>Got it</button></form></dialog>
 </main></body></html>
+
