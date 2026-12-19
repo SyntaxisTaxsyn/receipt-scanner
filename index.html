@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<title>Receipt Scanner</title>
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head><body>
+<main>
+<header><img src="icon-180.png" width="36" height="36" alt=""><strong>Receipt Scanner</strong><button id="help" aria-label="Help and installation">?</button></header>
+<div class="top"><span class="tag">CAPTURE TEST · 0.1</span><small id="status" role="status">Checking offline access</small></div>
+<h1 id="title">Start at the top</h1>
+<p id="hint">Keep both edges in view. Overlap each photo by a few lines as you move down.</p>
+<section id="stage">
+<svg id="sample" viewBox="0 0 320 320" aria-label="Illustration of a receipt inside the camera guides">
+<defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r=".9" fill="#427072"/></pattern></defs>
+<rect width="320" height="320" fill="url(#dots)"/>
+<g transform="rotate(-7 160 160)">
+<path d="M91 46H229V272L212 261 195 272 178 261 161 272 144 261 127 272 110 261 91 272Z" fill="#f7f9ed"/>
+<g fill="#24484a"><rect x="127" y="68" width="66" height="9" rx="3"/><rect x="138" y="84" width="44" height="4" rx="2"/></g>
+<path d="M107 103H213M107 210H213" stroke="#799591" stroke-dasharray="4 4"/>
+<path d="M108 120h55m23 0h26M108 138h40m38 0h26M108 156h64m14 0h26M108 174h47m31 0h26M108 192h58m20 0h26" stroke="#91a9a3" stroke-width="6"/>
+<path d="M108 228h36m36 0h32" stroke="#24484a" stroke-width="8"/></g>
+<path d="M30 162H290" stroke="#38edac" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<video hidden autoplay muted playsinline></video><img hidden id="preview" alt="Selected receipt section">
+<div id="guides"><i></i><i></i><i></i><i></i></div>
+<button id="stop" hidden>Close camera</button>
+</section>
+<div id="notice" role="alert"></div>
+<div id="actions"><button id="camera"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h5l2-3h4l2 3h5v14H3Z"/><circle cx="12" cy="13" r="4"/></svg><span>Open camera</span></button>
+<button id="import">Add photos</button></div>
+<input hidden type="file" accept="image/*" multiple>
+<section id="review" hidden>
+<div class="top"><strong id="count"></strong><button id="remove">Remove selected</button></div>
+<div id="strip"></div>
+<button id="save">Save selected photo</button>
+</section>
+<footer>Photos stay on this device until you close or reload the app. Save any you want to keep.</footer>
+<dialog><h2>Test on iPhone</h2><p>Open this page in Safari. Tap Share, then Add to Home Screen. Open the app from its icon while online and wait for “Offline ready”.</p><p>Allow camera access, then capture sections from top to bottom. Include several of the same lines in each new frame. Tap a thumbnail to inspect or save it.</p><p>This version tests capture only. It does not read text, stitch sections or upload photos.</p><form method="dialog"><button>Got it</button></form></dialog>
+</main></body></html>
